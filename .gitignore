@@ -1,0 +1,21 @@
+# بيئة محلية
+.env
+.env.local
+.DS_Store
+Thumbs.db
+
+# محررات
+.vscode/
+.idea/
+
+# أدوات
+.cursor/
+.agent-tools/
+
+# تبعيات
+node_modules/
+vendor/
+
+# ووردبريس
+wp-content/uploads/
+wp-content/cache/

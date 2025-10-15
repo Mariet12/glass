@@ -1,0 +1,378 @@
+/*
+Theme Name: Eyewa Child
+Theme URI: https://example.com
+Description: قالب طفل مخصص لمتجر النظارات - مطابق لتصميم Eyewa
+Author: Project Team
+Template: storefront
+Version: 0.2.0
+Text Domain: eyewa-child
+*/
+
+/* ========== مخطط الألوان Eyewa ========== */
+:root {
+	--eyewa-black: #000000;
+	--eyewa-dark-gray: #1a1a1a;
+	--eyewa-gray: #4a4a4a;
+	--eyewa-light-gray: #9ca3af;
+	--eyewa-border: #e5e7eb;
+	--eyewa-bg: #ffffff;
+	--eyewa-bg-light: #f9fafb;
+	--eyewa-accent: #d97706;
+	--eyewa-accent-hover: #b45309;
+	--eyewa-success: #10b981;
+	--eyewa-text: #1f2937;
+	--eyewa-text-light: #6b7280;
+}
+
+/* ========== إعادة ضبط عامة ========== */
+* { box-sizing: border-box; }
+body {
+	background: var(--eyewa-bg-light);
+	color: var(--eyewa-text);
+	font-family: 'Tajawal', 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+	font-size: 16px;
+	line-height: 1.6;
+	margin: 0;
+	direction: rtl;
+}
+
+a { color: var(--eyewa-text); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--eyewa-accent); }
+
+/* ========== ترويسة الموقع ========== */
+.site-header {
+	background: var(--eyewa-bg);
+	border-bottom: 1px solid var(--eyewa-border);
+	position: sticky;
+	top: 0;
+	z-index: 999;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.header-inner {
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 12px 20px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+}
+.site-branding a, .site-title {
+	font-size: 24px;
+	font-weight: 700;
+	color: var(--eyewa-black);
+	letter-spacing: -0.5px;
+}
+.primary-nav .menu {
+	display: flex;
+	gap: 24px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.primary-nav .menu a {
+	font-weight: 500;
+	color: var(--eyewa-text);
+	padding: 8px 0;
+}
+.primary-nav .menu a:hover {
+	color: var(--eyewa-accent);
+}
+.search-form {
+	position: relative;
+}
+.search-field {
+	border: 1px solid var(--eyewa-border);
+	border-radius: 8px;
+	padding: 8px 12px;
+	width: 200px;
+	font-size: 14px;
+}
+.search-field:focus {
+	outline: none;
+	border-color: var(--eyewa-accent);
+}
+.header-cart {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: var(--eyewa-bg-light);
+	color: var(--eyewa-text);
+	font-weight: 600;
+}
+.header-cart .cart-count {
+	position: absolute;
+	top: -4px;
+	left: -4px;
+	background: var(--eyewa-accent);
+	color: white;
+	border-radius: 50%;
+	width: 18px;
+	height: 18px;
+	font-size: 11px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* ========== قائمة المنتجات (Archive) ========== */
+.woocommerce .products {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 20px;
+	padding: 0;
+	margin: 20px 0;
+}
+.woocommerce ul.products li.product,
+.eyewa-card {
+	background: var(--eyewa-bg);
+	border: 1px solid var(--eyewa-border);
+	border-radius: 12px;
+	padding: 16px;
+	transition: all 0.3s;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.woocommerce ul.products li.product:hover,
+.eyewa-card:hover {
+	box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+	transform: translateY(-2px);
+}
+.woocommerce ul.products li.product img {
+	border-radius: 8px;
+	width: 100%;
+	height: auto;
+}
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--eyewa-dark-gray);
+	margin: 12px 0 8px;
+	line-height: 1.4;
+}
+.woocommerce ul.products li.product .price {
+	color: var(--eyewa-accent);
+	font-weight: 700;
+	font-size: 18px;
+}
+.woocommerce ul.products li.product .price del {
+	color: var(--eyewa-light-gray);
+	font-size: 14px;
+}
+
+/* ========== صفحة المنتج الواحد ========== */
+.single-product .product-top {
+	max-width: 1300px;
+	margin: 0 auto;
+	padding: 20px;
+}
+.single-product .product_title {
+	font-size: 28px;
+	font-weight: 700;
+	color: var(--eyewa-black);
+	margin-bottom: 12px;
+}
+.single-product .price {
+	font-size: 32px;
+	font-weight: 700;
+	color: var(--eyewa-accent);
+	margin: 16px 0;
+}
+.single-product .woocommerce-product-details__short-description {
+	color: var(--eyewa-text-light);
+	font-size: 15px;
+	line-height: 1.6;
+	margin: 12px 0 20px;
+}
+
+/* ========== الأزرار ========== */
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button,
+.woocommerce #respond input#submit,
+.woocommerce a.button.alt,
+.woocommerce button.button.alt,
+.woocommerce input.button.alt {
+	background: var(--eyewa-black);
+	color: #fff;
+	border: none;
+	border-radius: 8px;
+	padding: 12px 24px;
+	font-weight: 600;
+	font-size: 15px;
+	cursor: pointer;
+	transition: all 0.2s;
+	text-transform: none;
+}
+.woocommerce a.button:hover,
+.woocommerce button.button:hover,
+.woocommerce input.button:hover,
+.woocommerce #respond input#submit:hover,
+.woocommerce a.button.alt:hover,
+.woocommerce button.button.alt:hover,
+.woocommerce input.button.alt:hover {
+	background: var(--eyewa-accent);
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+}
+
+/* ========== تجربة النظارات ========== */
+.gtryon-container {
+	margin: 24px 0;
+	padding: 24px;
+	border: 1px solid var(--eyewa-border);
+	border-radius: 12px;
+	background: var(--eyewa-bg);
+	box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.gtryon-container h3 {
+	font-size: 22px;
+	font-weight: 700;
+	color: var(--eyewa-black);
+	margin: 0 0 16px;
+}
+.gtryon-stage {
+	position: relative;
+	max-width: 800px;
+	margin: 0 auto;
+	border-radius: 12px;
+	overflow: hidden;
+	background: #000;
+}
+.gtryon-video {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+.gtryon-canvas {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+.gtryon-controls {
+	display: flex;
+	gap: 20px;
+	align-items: center;
+	justify-content: center;
+	margin-top: 16px;
+	flex-wrap: wrap;
+}
+.gtryon-controls label {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 14px;
+	color: var(--eyewa-text);
+	font-weight: 500;
+}
+.gtryon-controls input[type="range"] {
+	width: 180px;
+}
+
+/* ========== اختيار العدسات والوصفة ========== */
+.gtryon-lenses,
+.gtryon-rx {
+	margin: 20px 0;
+	padding: 20px;
+	border: 1px solid var(--eyewa-border);
+	border-radius: 12px;
+	background: var(--eyewa-bg-light);
+}
+.gtryon-lenses h4,
+.gtryon-rx h4 {
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--eyewa-black);
+	margin: 0 0 12px;
+}
+.gtryon-lens-type {
+	width: 100%;
+	max-width: 300px;
+	padding: 10px 12px;
+	border: 1px solid var(--eyewa-border);
+	border-radius: 8px;
+	font-size: 15px;
+	background: var(--eyewa-bg);
+}
+.gtryon-rx-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+	gap: 12px;
+}
+.gtryon-rx-grid input {
+	padding: 8px 12px;
+	border: 1px solid var(--eyewa-border);
+	border-radius: 8px;
+	font-size: 14px;
+}
+
+/* ========== التذييل ========== */
+.site-footer {
+	background: var(--eyewa-bg);
+	border-top: 1px solid var(--eyewa-border);
+	margin-top: 40px;
+}
+.footer-widgets {
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 40px 20px;
+}
+.widget-title {
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--eyewa-black);
+	margin-bottom: 12px;
+}
+.site-info {
+	background: var(--eyewa-bg-light);
+	color: var(--eyewa-text-light);
+	font-size: 14px;
+}
+
+/* ========== استجابة الجوال ========== */
+@media (max-width: 768px) {
+	.primary-nav {
+		display: none;
+		position: absolute;
+		top: 100%;
+		right: 0;
+		left: 0;
+		background: var(--eyewa-bg);
+		border-top: 1px solid var(--eyewa-border);
+		padding: 12px;
+		box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+	}
+	.primary-nav.open {
+		display: block;
+	}
+	.primary-nav .menu {
+		flex-direction: column;
+		gap: 0;
+	}
+	.primary-nav .menu a {
+		display: block;
+		padding: 12px;
+		border-bottom: 1px solid var(--eyewa-border);
+	}
+	.menu-toggle {
+		display: inline-block !important;
+		background: none;
+		border: none;
+		font-size: 24px;
+		cursor: pointer;
+		color: var(--eyewa-text);
+	}
+	.single-product .product-top {
+		grid-template-columns: 1fr;
+	}
+	.woocommerce .products {
+		grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+		gap: 12px;
+	}
+}
